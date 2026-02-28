@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampus Helper • Jasa Pindah Kost & Jastip</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #f3f7fc;
+            color: #1e2b37;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(145deg, #0047ab, #2565ae);
+            color: white;
+            padding: 28px 0 24px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 8px 20px rgba(0,40,80,0.2);
+        }
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .logo p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 6px;
+            font-weight: 300;
+        }
+        .wa-header {
+            background: #25D366;
+            padding: 12px 28px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+        .wa-header i {
+            font-size: 1.8rem;
+        }
+        .wa-header a {
+            color: white;
+            text-decoration: none;
+        }
+        .wa-header:hover {
+            background: #20b859;
+            transform: scale(1.02);
+        }
+        /* layanan cards */
+        .services {
+            padding: 50px 0 30px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 2.3rem;
+            font-weight: 600;
+            color: #00337c;
+        }
+        .section-title p {
+            color: #2c4b6b;
+            font-size: 1.2rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 20px 25px;
+            box-shadow: 0 18px 30px -12px rgba(0, 65, 131, 0.25);
+            transition: all 0.25s ease;
+            text-align: center;
+            border: 1px solid rgba(0,71,171,0.1);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 35px -12px #003f8c4d;
+        }
+        .card-icon {
+            font-size: 3.8rem;
+            color: #0047ab;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #002c5f;
+            font-weight: 700;
+        }
+        .price-tag {
+            background: #eef4ff;
+            border-radius: 60px;
+            padding: 8px 16px;
+            display: inline-block;
+            margin: 15px 0 12px;
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: #003b88;
+            border: 1px dashed #3f80d0;
+        }
+        .desc {
+            color: #1f3a57;
+            margin: 10px 0 18px;
+            min-height: 60px;
+            font-size: 1rem;
+        }
+        .btn-order {
+            background: #0047ab;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid #002f72;
+        }
+        .btn-order i {
+            font-size: 1.3rem;
+        }
+        .btn-order:hover {
+            background: #002f72;
+            gap: 16px;
+        }
+        /* informasi tambahan */
+        .info-contact {
+            background: white;
+            border-radius: 40px;
+            padding: 40px 30px;
+            margin: 30px 0 30px;
+            box-shadow: 0 10px 25px rgba(0, 30, 70, 0.1);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 1.1rem;
+        }
+        .info-item i {
+            font-size: 2.2rem;
+            color: #0047ab;
+            min-width: 45px;
+            text-align: center;
+        }
+        .info-item a {
+            color: #00337c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+        .map-placeholder {
+            background: #e7edf5;
+            border-radius: 28px;
+            padding: 25px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-left: 8px solid #0047ab;
+        }
+        .map-placeholder i {
+            font-size: 2.8rem;
+            color: #113b6e;
+        }
+        .map-placeholder span {
+            font-weight: 500;
+        }
+        /* footer */
+        footer {
+            background: #0f2b44;
+            color: #d3e4f5;
+            padding: 30px 0 20px;
+            margin-top: auto;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-contact i {
+            font-size: 1.3rem;
+            width: 28px;
+            color: #66b0ff;
+        }
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px dotted #6699cc;
+        }
+        .footer-contact a:hover {
+            border-bottom: 1px solid white;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            border-top: 1px solid #244b6e;
+            padding-top: 18px;
+        }
+        /* catatan estimasi kecil */
+        .estimation-note {
+            background: #dbeafe;
+            border-radius: 30px;
+            padding: 12px 25px;
+            display: inline-block;
+            margin: 0 auto 25px;
+            font-weight: 500;
+        }
+        .btn-order i.fa-brands, .btn-order i.fas {
+            pointer-events: none;
+        }
+        /* responsif */
+        @media (max-width: 600px) {
+            .logo h1 { font-size: 1.8rem; }
+            .wa-header { padding: 10px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>🏠 Kampus Helper</h1>
+                <p>Pindah kost · Jastip · Packing · amanah</p>
+            </div>
+            <div class="wa-header">
+                <i class="fab fa-whatsapp"></i>
+                <a href="https://wa.me/6288983084498?text=Halo%20Kampus%20Helper%2C%20saya%20butuh%20bantuan!" target="_blank">+62 889-8308-4498</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Layanan cards -->
+        <section class="services">
+            <div class="section-title">
+                <h2>Layanan Spesial Kita</h2>
+                <p>✨ harga ramah kantong mahasiswa ✨</p>
+            </div>
+            <div class="card-grid">
+                <!-- card JASTIP -->
+                <div class="card">
+                    <div class="card-icon">🛍️</div>
+                    <h3>Jastip</h3>
+                    <div class="price-tag">Rp10k / barang</div>
+                    <p class="desc">Titip beli apa aja? makanan, alat tulis, kebutuhan mendadak. Cepat & aman.</p>
+                    <button class="btn-order" data-service="Jastip" data-message="Halo Kak, saya tertarik dengan layanan Jastip. Mohon infonya lebih lanjut.">
+                        <i class="fab fa-whatsapp"></i> Pesan Jastip
+                    </button>
+                </div>
+                <!-- card PINDAHAN KOST -->
+                <div class="card">
+                    <div class="card-icon">📦🚚</div>
+                    <h3>Pindahan Kost</h3>
+                    <div class="price-tag">Mulai 80k</div>
+                    <p class="desc">Start Rp80rb (tergantung jarak). Bantu angkat, angkut, dan tata di kost baru.</p>
+                    <button class="btn-order" data-service="Pindahan Kost" data-message="Halo Kak, saya butuh bantuan untuk pindahan kost. Bisa diskusi detailnya?">
+                        <i class="fab fa-whatsapp"></i> Pesan Pindah
+                    </button>
+                </div>
+                <!-- card PACKING SERVICE -->
+                <div class="card">
+                    <div class="card-icon">📦🛠️</div>
+                    <h3>Packing Service</h3>
+                    <div class="price-tag">Rp30k</div>
+                    <p class="desc">Packing barang untuk pindahan / pengiriman. rapi, aman, dan cepat.</p>
+                    <button class="btn-order" data-service="Packing Service" data-message="Halo Kak, saya mau menggunakan layanan Packing. Mohon info lebih lanjut.">
+                        <i class="fab fa-whatsapp"></i> Pesan Packing
+                    </button>
+                </div>
+            </div>
+            <!-- Estimasi kecil -->
+            <div class="estimation-note">
+                <i class="fas fa-truck"></i> estimasi pindahan mulai 80k tergantung jarak • jastip 10k/barang • packing 30k
+            </div>
+        </section>
+
+        <!-- Kontak & Alamat lengkap -->
+        <section class="info-contact">
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div><strong>WA Admin</strong><br><a href="https://wa.me/6288983084498" target="_blank">+62 889-8308-4498</a> (klik langsung)</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><strong>Email</strong><br><a href="mailto:kampushelper36@gmail.com">kampushelper36@gmail.com</a></div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-pin"></i>
+                    <div><strong>Alamat Sekretariat</strong><br>Jl. Kapten Suparman No. 39, Tuguran, Potrobangsan, Kec. Magelang Utara, Kota Magelang, Jawa Tengah 56116</div>
+                </div>
+            </div>
+            <!-- tampilan peta sederhana / placeholder -->
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <span><strong>Lokasi kampus:</strong> Jl. Kapten Suparman No. 39, Magelang Utara (titik kumpul / sekretariat)</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer dengan nomor & email sesuai permintaan -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact">
+                    <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6288983084498">+62 889-8308-4498</a> (footer)</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:kampushelper36@gmail.com">kampushelper36@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Kapten Suparman No. 39, Magelang Utara, Jawa Tengah 56116</p>
+                </div>
+                <div class="footer-logo">
+                    🏠 KampusHelper
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Kampus Helper – jasa pindahan kost, jastip & packing. Santuy, amanah, ramah di dompet.
+            </div>
+        </div>
+    </footer>
+
+    <!-- skrip untuk mengirim pesanan ke WA admin (tanpa menyebut harga) -->
+    <script>
+        (function() {
+            // nomor admin whatsapp (hanya angka, tanpa + / spasi / strip)
+            const adminWA = '6288983084498';   // dari +62 889-8308-4498
+
+            // fungsi untuk membuka WA dengan pesan yang sudah di-prepare
+            function orderViaWA(message) {
+                const encodedMessage = encodeURIComponent(message);
+                const waURL = `https://wa.me/${adminWA}?text=${encodedMessage}`;
+                window.open(waURL, '_blank');
+            }
+
+            // ambil semua tombol dengan class btn-order
+            const buttons = document.querySelectorAll('.btn-order');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // ambil pesan dari attribute data-message (sudah tanpa harga)
+                    const customMessage = this.getAttribute('data-message');
+                    
+                    // fallback jika data-message kosong (hampir tidak mungkin)
+                    const finalMessage = customMessage || "Halo Kak, saya tertarik dengan layanan Kampus Helper.";
+                    
+                    // panggil wa
+                    orderViaWA(finalMessage);
+                });
+            });
+
+            // WA footer dan header sudah langsung wa.me dengan default text.
+            // jika ingin mengubah default sapaan header bisa, namun biarkan.
+        })();
+    </script>
+
+    <!-- penjelasan: setiap tombol 'pesan' akan membuka WA dengan pesan spesifik tanpa harga, sesuai permintaan -->
+</body>
+</html>
